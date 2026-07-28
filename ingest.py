@@ -48,7 +48,31 @@ def clean_documents(docs):
     return docs
 
 
+def chunk_documents(docs, chunk_size: int = CHUNK_SIZE, chunk_overlap: int = CHUNK_OVERLAP):
+    text_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        separators=["\n\n", "\n", ". ", " ", ""],
+    )
+    chunks = text_splitter.split_documents(docs)
+    print(f"[ingest] Split into {len(chunks)} chunks (size={chunk_size}, overlap={chunk_overlap})")
+    return chunks
+
+
+_embeddings = None
+
+
+def get_embeddings():
+    global _embeddings
+    if _embeddings is None:
+        print(f"[ingest] Loading embedding model '{EMBEDDING_MODEL_NAME}' (first time only)...")
+        _embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL_NAME)
+    return _embeddings
+
+
 raw_docs = load_pdf(PDF_PATH)
 # print(raw_docs[0].page_content)
 cleaned_docs = clean_documents(raw_docs)
 print(cleaned_docs[0].page_content)
+
+
