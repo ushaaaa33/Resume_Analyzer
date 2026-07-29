@@ -1,2 +1,4 @@
-# vertual env
-.venv/
+.env
+.venv
+
+
