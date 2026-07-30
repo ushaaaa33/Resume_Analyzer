@@ -12,7 +12,7 @@ load_dotenv()
 # Paths
 BASE_DIR = os.path.dirname(__file__)
 DATA_DIR = os.path.join(BASE_DIR, "data")
-PDF_PATH = os.path.join(DATA_DIR, "sample_cv.pdf")
+PDF_PATH = os.path.join(DATA_DIR, "sample.pdf")
 
 PERSIST_DIR = os.path.join(BASE_DIR, "chroma_db")         
 STREAMLIT_SESSIONS_DIR = os.path.join(BASE_DIR, "chroma_sessions")  
